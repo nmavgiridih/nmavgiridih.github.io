@@ -181,6 +181,286 @@
       "cls": 1,
       "disability": "DHH",
       "photo": null
+    },
+    {
+      "en": "Dolly Kumari",
+      "hi": "डॉली कुमारी",
+      "cls": 3,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Mannu Kumari",
+      "hi": "मन्नू कुमारी",
+      "cls": 2,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Chhotu Kumar",
+      "hi": "छोटू कुमार",
+      "cls": 4,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Vikram Kumar",
+      "hi": "विक्रम कुमार",
+      "cls": 4,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Marita Kisku",
+      "hi": "मरीता किस्कू",
+      "cls": 5,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Prabhat Kumar",
+      "hi": "प्रभात कुमार",
+      "cls": 2,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Dulal Kumar",
+      "hi": "दुलाल कुमार",
+      "cls": 6,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Divakar Singh",
+      "hi": "दिवाकर सिंह",
+      "cls": 3,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Lakhan Kumar",
+      "hi": "लखन कुमार",
+      "cls": 6,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Shivshankar Kumar",
+      "hi": "शिवशंकर कुमार",
+      "cls": 5,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Nirmala Soren",
+      "hi": "निर्मला सोरेन",
+      "cls": 6,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Alka Parveen",
+      "hi": "अलका प्रवीण",
+      "cls": 5,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Nisha Kumari",
+      "hi": "निशा कुमारी",
+      "cls": 7,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Nisha Kumari",
+      "hi": "निशा कुमारी",
+      "cls": 3,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Vikas Pandit",
+      "hi": "विकास पंडित",
+      "cls": 7,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Priyanshu Kumar Pandit",
+      "hi": "प्रियांशु कुमार पंडित",
+      "cls": 3,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Phulmani Hemrom",
+      "hi": "फुलमुनी हेमरम",
+      "cls": 7,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Sunaina Kumari",
+      "hi": "सुनैना कुमारी",
+      "cls": 2,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Gudiya Kumari",
+      "hi": "गुड़िया कुमारी",
+      "cls": 4,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Dukhni Kumari",
+      "hi": "दुखनी कुमारी",
+      "cls": 7,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Yashoda Kumari",
+      "hi": "यशोदा कुमारी",
+      "cls": 9,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Preet Kumari",
+      "hi": "प्रीत कुमारी",
+      "cls": 4,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Mithun Kumar Sao",
+      "hi": "मिथुन कुमार साव",
+      "cls": 9,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Vimal Murmu",
+      "hi": "विमल मुर्मू",
+      "cls": 10,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Rani Kumari",
+      "hi": "रानी कुमारी",
+      "cls": 7,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Niyat Kumari",
+      "hi": "नियत कुमारी",
+      "cls": 10,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Anita Kumari",
+      "hi": "अनीता कुमारी",
+      "cls": 10,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Sonam Kumari",
+      "hi": "सोनम कुमारी",
+      "cls": 1,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Kajal Kumari",
+      "hi": "काजल कुमारी",
+      "cls": 10,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Sandeep Kumar",
+      "hi": "संदीप कुमार",
+      "cls": 9,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Madhu Marandi",
+      "hi": "मधु मरांडी",
+      "cls": 10,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Vidhay Kumar Mandal",
+      "hi": "विधय कुमार मंडल",
+      "cls": 1,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Nandini Hasda",
+      "hi": "नंदिनी हासदा",
+      "cls": 1,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Randhir Kumar",
+      "hi": "रणधीर कुमार",
+      "cls": 1,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Manita Kumari",
+      "hi": "मनीता कुमारी",
+      "cls": 1,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Anita Kumari",
+      "hi": "अनिता कुमारी",
+      "cls": 1,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Sagar Sharma",
+      "hi": "सागर शर्मा",
+      "cls": 1,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Rakhi Bhandari",
+      "hi": "राखी भंडारी",
+      "cls": 1,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Ishika Kumari",
+      "hi": "इशिका कुमारी",
+      "cls": 1,
+      "disability": "Blind",
+      "photo": null
+    },
+    {
+      "en": "Sanskar Kumar",
+      "hi": "संस्कार कुमार",
+      "cls": 2,
+      "disability": "Blind",
+      "photo": null
     }
   ],
   "gallery": [
