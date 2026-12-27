@@ -263,7 +263,7 @@ footer a{color:#eaf6f6;text-decoration:none}
     <div class="sec">
       <div class="sechead"><h2 class="big" style="margin:0" data-en="News &amp; Events" data-hi="समाचार व कार्यक्रम">News &amp; Events</h2></div>
       <div class="viewrow" style="margin-top:24px"><div class="grow"><div class="flash" onclick="location.hash=(window._flashBraille?'#braille-day':'#news')" role="button" id="flashCard"></div></div><a class="bigviewall" href="#news" data-en="View all →" data-hi="सभी देखें →">View all →</a></div>
-<div style="margin-top:44px"><div class="kicker" data-en="Latest in our field" data-hi="हमारे क्षेत्र की ताज़ा खबरें">Latest in our field</div><h2 data-en="News, Research &amp; Innovation" data-hi="समाचार, शोध व नवाचार">News, Research &amp; Innovation</h2><div class="artgrid" id="articleGrid"></div><div id="videoRows"></div><div style="text-align:right;margin-top:14px"><a class="bigviewall" href="#videos" data-en="View all videos →" data-hi="सभी वीडियो देखें →">View all videos →</a></div></div>
+<div style="margin-top:44px"><div class="kicker" data-en="Latest in our field" data-hi="हमारे क्षेत्र की ताज़ा खबरें">Latest in our field</div><h2 data-en="News, Research &amp; Innovation" data-hi="समाचार, शोध व नवाचार">News, Research &amp; Innovation</h2><div class="artgrid" id="articleGrid"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:26px"><h3 style="margin:0;font-size:24px" data-en="Watch" data-hi="देखें">Watch</h3><a href="#videos" style="font-weight:bold;color:#0b5a5a" data-en="View all →" data-hi="सभी देखें →">View all →</a></div><div id="videoRows"></div></div>
     </div>
   </main>
   <div class="orangeband"><div class="wrap">
@@ -516,6 +516,8 @@ function galleryTab(t){
   document.getElementById('tabReels').classList.toggle('on',t==='reels');
 }
 function route(){
+  document.querySelectorAll('iframe').forEach(f=>{const src=f.src;f.src='';f.src=src;});
+  document.querySelectorAll('video').forEach(v=>v.pause());
   let page=(location.hash||'#home').slice(1);
   if(!NAV.some(n=>n[0]===page)&&page!=='students-dhh'&&page!=='students-blind'&&page!=='videos'&&page!=='braille-day')page='home';
   document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('active',s.id==='page-'+page));
