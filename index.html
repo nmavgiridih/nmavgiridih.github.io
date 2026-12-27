@@ -203,7 +203,7 @@ footer a{color:#eaf6f6;text-decoration:none}
 .lbcaption{width:min(94vw,calc((100dvh - 175px)*9/16),520px);color:#fff;text-align:center;font-weight:bold;font-size:17px;line-height:1.4}
 .lbclose{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;cursor:pointer;z-index:2}
 #studentHome .student img{filter:blur(9px)}
-.artgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}.artcard{background:#fff;border:1px solid #e8dcbf;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06)}.artcard img{width:100%;height:190px;object-fit:cover;display:block}.artcard .body{padding:16px 18px}.artcard .tag{font-size:12px;letter-spacing:1.5px;color:#c05621;font-weight:bold}.artcard h3{margin:6px 0;font-size:19px;line-height:1.3}.artcard p{font-size:14.5px;line-height:1.55;color:#3d5a5a}.artcard a{font-weight:bold;color:#0b5a5a;text-decoration:none}@media(max-width:800px){.artgrid{grid-template-columns:1fr}}
+.artgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:20px}.artcard{background:#fff;border:1px solid #e8dcbf;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06)}.artcard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;display:block}.artcard .body{padding:16px 18px}.artcard .tag{font-size:12px;letter-spacing:1.5px;color:#c05621;font-weight:bold}.artcard h3{margin:6px 0;font-size:19px;line-height:1.3}.artcard p{font-size:14.5px;line-height:1.55;color:#3d5a5a}.artcard a{font-weight:bold;color:#0b5a5a;text-decoration:none}@media(max-width:800px){.artgrid{grid-template-columns:1fr}}
 .vidrow{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;background:#fff;border:1px solid #e8dcbf;border-radius:18px;padding:16px;margin-top:16px}.vidrow iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}.vidrow h3{margin:4px 0 8px;font-size:21px}.vidrow p{line-height:1.6;color:#3d5a5a}@media(max-width:800px){.vidrow{grid-template-columns:1fr}}
 </style>
 </head>
@@ -262,8 +262,8 @@ footer a{color:#eaf6f6;text-decoration:none}
     </div>
     <div class="sec">
       <div class="sechead"><h2 class="big" style="margin:0" data-en="News &amp; Events" data-hi="समाचार व कार्यक्रम">News &amp; Events</h2></div>
-      <div class="viewrow" style="margin-top:24px"><div class="grow"><div class="flash" onclick="location.hash='#news'" role="button" id="flashCard"></div></div><a class="bigviewall" href="#news" data-en="View all →" data-hi="सभी देखें →">View all →</a></div>
-<div style="margin-top:44px"><div class="kicker" data-en="Latest in our field" data-hi="हमारे क्षेत्र की ताज़ा खबरें">Latest in our field</div><h2 data-en="News, Research &amp; Innovation" data-hi="समाचार, शोध व नवाचार">News, Research &amp; Innovation</h2><div class="artgrid" id="articleGrid"></div><div id="videoRows"></div></div>
+      <div class="viewrow" style="margin-top:24px"><div class="grow"><div class="flash" onclick="location.hash=(window._flashBraille?'#braille-day':'#news')" role="button" id="flashCard"></div></div><a class="bigviewall" href="#news" data-en="View all →" data-hi="सभी देखें →">View all →</a></div>
+<div style="margin-top:44px"><div class="kicker" data-en="Latest in our field" data-hi="हमारे क्षेत्र की ताज़ा खबरें">Latest in our field</div><h2 data-en="News, Research &amp; Innovation" data-hi="समाचार, शोध व नवाचार">News, Research &amp; Innovation</h2><div class="artgrid" id="articleGrid"></div><div id="videoRows"></div><div style="text-align:right;margin-top:14px"><a class="bigviewall" href="#videos" data-en="View all videos →" data-hi="सभी वीडियो देखें →">View all videos →</a></div></div>
     </div>
   </main>
   <div class="orangeband"><div class="wrap">
@@ -321,6 +321,16 @@ footer a{color:#eaf6f6;text-decoration:none}
   <div id="holidayList"></div>
 </section>
 
+<section class="page" id="page-videos">
+  <p class="eyebrow" data-en="Watch" data-hi="देखें">Watch</p>
+  <h2 class="big" data-en="Videos from our field" data-hi="हमारे क्षेत्र के वीडियो">Videos from our field</h2>
+  <div id="videoRowsAll"></div>
+</section>
+<section class="page" id="page-braille-day">
+  <p class="eyebrow" data-en="Important day" data-hi="महत्वपूर्ण दिवस">Important day</p>
+  <h2 class="big" data-en="World Braille Day — 4 January" data-hi="विश्व ब्रेल दिवस — 4 जनवरी">World Braille Day — 4 January</h2>
+  <div id="brailleDayBody"></div>
+</section>
 <section class="page" id="page-donate">
   <p class="eyebrow" data-en="Donate" data-hi="दान करें">Donate</p>
   <h2 class="big" data-en="Help a child learn, grow and belong" data-hi="बच्चे के सीखने, बढ़ने और अपनापन पाने में मदद करें">Help a child learn, grow and belong</h2>
@@ -474,12 +484,17 @@ const VIDEOS=[
 {id:'6EiNdF66wbo',tagEn:'Watch · Rethink India Podcast',tagHi:'देखें · Rethink India पॉडकास्ट',en:'How do deaf and mute Indians live?',hi:'भारत में मूक-बधिर लोग कैसे जीते हैं?',descEn:'Rajeev Gupta, deaf and mute since birth, shares his story in sign language with his son Parag as translator — school, jobs, driving and what society can do better.',descHi:'जन्म से मूक-बधिर राजीव गुप्ता अपने बेटे पराग के साथ सांकेतिक भाषा में अपनी कहानी बताते हैं — स्कूल, नौकरी, ड्राइविंग और समाज क्या बेहतर कर सकता है।'},
 {id:'ros3INVOQEU',tagEn:'Watch · TED Talk',tagHi:'देखें · TED Talk',en:'How AI can bridge the deaf and hearing worlds',hi:'AI कैसे मूक-बधिर और सुनने वालों की दुनिया जोड़ सकता है',descEn:'A live TED demo of OmniBridge, an AI platform that translates sign language into text in real time.',descHi:'OmniBridge का live TED demo — एक AI platform जो सांकेतिक भाषा को उसी समय text में बदल देता है।'},
 {id:'b6cVVTMioPc',tagEn:'Watch · BBC',tagHi:'देखें · BBC',en:'BBC Magic Grandad: Louis Braille',hi:'BBC Magic Grandad: लुई ब्रेल',descEn:"BBC's story for children about Louis Braille, the blind boy who invented Braille at just 15 and changed reading for blind people everywhere.",descHi:'बच्चों के लिए BBC की कहानी — लुई ब्रेल, वह नेत्रहीन लड़का जिसने सिर्फ 15 साल की उम्र में ब्रेल बनाया और नेत्रहीन लोगों की पढ़ाई बदल दी।'}];
-document.getElementById('videoRows').innerHTML=VIDEOS.map(v=>`<div class="vidrow"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${escA(v.en)}" loading="lazy" allowfullscreen></iframe><div><div class="tag" style="font-size:12px;letter-spacing:1.5px;color:#c05621;font-weight:bold">${escA(lang==='hi'?v.tagHi:v.tagEn)}</div><h3>${escA(lang==='hi'?v.hi:v.en)}</h3><p>${escA(lang==='hi'?v.descHi:v.descEn)}</p></div></div>`).join('');
+document.getElementById('videoRows').innerHTML=VIDEOS.map((v,vi)=>`<div class="vidrow" style="${vi%2?'direction:rtl':''}"><div style="direction:ltr;display:contents"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${escA(v.en)}" loading="lazy" allowfullscreen></iframe><div><div class="tag" style="font-size:12px;letter-spacing:1.5px;color:#c05621;font-weight:bold">${escA(lang==='hi'?v.tagHi:v.tagEn)}</div><h3>${escA(lang==='hi'?v.hi:v.en)}</h3><p>${escA(lang==='hi'?v.descHi:v.descEn)}</p></div></div></div>`).join('');
+document.getElementById('videoRowsAll').innerHTML=document.getElementById('videoRows').innerHTML;
+document.getElementById('brailleDayBody').innerHTML=`
+<p style="font-size:18px;line-height:1.7">${lang==='hi'?'विश्व ब्रेल दिवस हर साल 4 जनवरी को लुई ब्रेल के जन्मदिन पर मनाया जाता है। ब्रेल नेत्रहीन बच्चों के लिए पढ़ने-लिखने का माध्यम है — शिक्षा, स्वतंत्रता और सम्मान का रास्ता। हमारे विद्यालय में बच्चे ब्रेल से पढ़ते, लिखते और अपने सपने बुनते हैं।':'World Braille Day is observed every year on 4 January, Louis Braille\'s birthday. Braille is how blind children read and write — a path to education, independence and dignity. At our school, children read, write and build their dreams through Braille.'}</p>
+<div class="vidrow"><iframe src="https://www.youtube-nocookie.com/embed/b6cVVTMioPc" loading="lazy" allowfullscreen></iframe><div><h3>${lang==='hi'?'BBC: लुई ब्रेल की कहानी':'BBC: The story of Louis Braille'}</h3><p>${lang==='hi'?'वह नेत्रहीन लड़का जिसने सिर्फ 15 साल की उम्र में ब्रेल बनाया।':'The blind boy who invented Braille at just 15.'}</p></div></div>
+<div class="artgrid">${ARTICLES.filter(a=>a.url.includes('moneycontrol')||a.url.includes('exceptional')).map(a=>`<article class="artcard">${a.img?`<img src="${a.img}" alt="">`:''}<div class="body"><div class="tag">${escA(lang==='hi'?a.tagHi:a.tagEn)}</div><h3>${escA(lang==='hi'?a.hi:a.en)}</h3><p>${escA(lang==='hi'?a.descHi:a.descEn)}</p><a href="${a.url}" target="_blank" rel="noopener">${lang==='hi'?'पूरा पढ़ें':'Read more'} →</a></div></article>`).join('')}</div>`;
   const today=new Date();today.setHours(0,0,0,0);
   const DESC={'World Braille Day':["Observed on Louis Braille's birthday, this day celebrates Braille literacy and education for blind children.",'लुई ब्रेल के जन्मदिन पर मनाया जाने वाला यह दिवस नेत्रहीन बच्चों के लिए ब्रेल साक्षरता और शिक्षा का उत्सव है।','For blind students','नेत्रहीन विद्यार्थियों के लिए']};
   const upcoming=[...CMS.important,...CMS.holidays]
     .filter(x=>new Date(x.date+'T00:00:00')>=today).sort((a,b)=>a.date.localeCompare(b.date))[0];
-  if(upcoming){const d=new Date(upcoming.date+'T00:00:00');const days=Math.round((d-today)/86400000);
+  window._flashBraille=!!(upcoming&&upcoming.en==='World Braille Day');if(upcoming){const d=new Date(upcoming.date+'T00:00:00');const days=Math.round((d-today)/86400000);
     const desc=upcoming.descEn?[upcoming.descEn,upcoming.descHi,upcoming.chipEn,upcoming.chipHi]:DESC[upcoming.en];
     document.getElementById('flashCard').innerHTML=
     `<span class="pill">● 📣 ${lang==='hi'?'आगामी कार्यक्रम':'Coming up next'}</span>
@@ -502,7 +517,7 @@ function galleryTab(t){
 }
 function route(){
   let page=(location.hash||'#home').slice(1);
-  if(!NAV.some(n=>n[0]===page)&&page!=='students-dhh'&&page!=='students-blind')page='home';
+  if(!NAV.some(n=>n[0]===page)&&page!=='students-dhh'&&page!=='students-blind'&&page!=='videos'&&page!=='braille-day')page='home';
   document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('active',s.id==='page-'+page));
   document.getElementById('submain').style.display=page==='home'?'none':'block';
   window.scrollTo(0,0);
