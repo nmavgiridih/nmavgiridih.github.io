@@ -101,12 +101,10 @@ h2.big{font-size:clamp(30px,3.4vw,46px);margin:0 0 22px;color:#12333a;line-heigh
 
 .studentsides{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;margin-top:28px}
 .studentside{text-align:center;min-width:0}
-.sidepill{display:inline-block;color:#fff;font-weight:900;font-size:clamp(28px,3vw,38px);line-height:1.15;padding:10px 44px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.28)}
-.sidepill.dhh,.sidepill.blind{background:#0b5a5a}
-.sidesub{font-size:15px;color:#5b6b6b;margin:10px 0 20px}
-.sideprofiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sidepill{display:inline-block;box-sizing:border-box;max-width:100%;background:#fff;color:#0f4a4d;font-weight:800;font-size:clamp(19px,2vw,26px);line-height:1.25;padding:16px 36px;border:1.5px solid #d8c9a8;border-radius:999px;text-align:center}
+.sideprofiles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
 .sideviewall{display:block;box-sizing:border-box;width:100%;margin-top:18px;border:0;border-radius:999px;background:#0b5a5a;color:#fff;padding:18px 24px;font-size:20px;font-weight:bold;box-shadow:0 8px 22px rgba(11,90,90,.35);text-decoration:none;text-align:center}
-.studentallhead{text-align:center;margin-top:10px}
+.studentallhead{text-align:center;margin-top:10px;margin-bottom:28px}
 .studentallgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
 .backstudents{display:inline-block;margin-bottom:22px;background:#0b5a5a;color:#fff;border-radius:999px;padding:13px 26px;font-size:17px;font-weight:bold;text-decoration:none;box-shadow:0 8px 22px rgba(11,90,90,.35)}
 @media(max-width:900px){.studentallgrid{grid-template-columns:repeat(3,1fr)}}
@@ -433,19 +431,19 @@ function render(){
   const escA=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
   const studentCard=(s)=>`<article class="student">${s.photo?`<img src="${s.photo}" alt="${escA(s.en)}">`:`<div class="initial">${escA((lang==='hi'?s.hi:s.en)||'?').charAt(0)}</div>`}<h3>${escA(lang==='hi'?s.hi:s.en)}</h3><p>${lang==='hi'?'कक्षा':'Class'} ${escA(s.cls)}</p><span class="chip">${s.disability==='Blind'?(lang==='hi'?'नेत्रहीन':'Blind'):'DHH'}</span></article>`;
   const dhh=CMS.students.filter(x=>x.disability!=='Blind'),blind=CMS.students.filter(x=>x.disability==='Blind');
-  const stuSide=(key,list,pillEn,pillHi,subEn,subHi)=>{
+  const stuSide=(key,list,headEn,headHi)=>{
     const btn=list.length>2?`<a class="sideviewall" href="#students-${key}">${lang==='hi'?'सभी देखें →':'View All →'}</a>`:'';
     const empty=list.length?'':`<div class="panel">${lang==='hi'?'परिचय जल्द उपलब्ध होंगे।':'Profiles coming soon.'}</div>`;
-    return `<div class="studentside"><div><span class="sidepill ${key}">${lang==='hi'?pillHi:pillEn}</span></div><p class="sidesub">${lang==='hi'?subHi:subEn}</p><div class="sideprofiles">${list.slice(0,2).map(x=>studentCard(x)).join('')}</div>${empty}${btn}</div>`;};
-  const stuAll=(key,list,pillEn,pillHi,subEn,subHi)=>
-    `<div class="studentallhead"><div><span class="sidepill ${key}">${lang==='hi'?pillHi:pillEn}</span></div><p class="sidesub">${lang==='hi'?subHi:subEn}</p></div>`+
+    return `<div class="studentside"><div><span class="sidepill">${lang==='hi'?headHi:headEn}</span></div><div class="sideprofiles">${list.slice(0,2).map(x=>studentCard(x)).join('')}</div>${empty}${btn}</div>`;};
+  const stuAll=(key,list,headEn,headHi)=>
+    `<div class="studentallhead"><span class="sidepill">${lang==='hi'?headHi:headEn}</span></div>`+
     (list.length?`<div class="studentallgrid">${list.map(x=>studentCard(x)).join('')}</div>`:`<div class="panel">${lang==='hi'?'परिचय जल्द उपलब्ध होंगे।':'Profiles coming soon.'}</div>`);
   document.getElementById('studentHome').innerHTML=dhh.slice(0,2).map(x=>studentCard(x)).join('');
   document.getElementById('studentSidesPage').innerHTML=
-    stuSide('dhh',dhh,'DHH','DHH','Deaf and Hard of Hearing Students','मूकबधिर एवं कम सुनने वाले विद्यार्थी')+
-    stuSide('blind',blind,'Blind','ब्लाइंड','Blind and Visually Impaired Students','नेत्रहीन एवं दृष्टिबाधित विद्यार्थी');
-  document.getElementById('studentAllDhh').innerHTML=stuAll('dhh',dhh,'DHH','DHH','Deaf and Hard of Hearing Students','मूकबधिर एवं कम सुनने वाले विद्यार्थी');
-  document.getElementById('studentAllBlind').innerHTML=stuAll('blind',blind,'Blind','ब्लाइंड','Blind and Visually Impaired Students','नेत्रहीन एवं दृष्टिबाधित विद्यार्थी');
+    stuSide('dhh',dhh,'Deaf and hard-of-hearing students','मूकबधिर एवं कम सुनने वाले विद्यार्थी')+
+    stuSide('blind',blind,'Blind and visually impaired students','नेत्रहीन एवं दृष्टिबाधित विद्यार्थी');
+  document.getElementById('studentAllDhh').innerHTML=stuAll('dhh',dhh,'Deaf and hard-of-hearing students','मूकबधिर एवं कम सुनने वाले विद्यार्थी');
+  document.getElementById('studentAllBlind').innerHTML=stuAll('blind',blind,'Blind and visually impaired students','नेत्रहीन एवं दृष्टिबाधित विद्यार्थी');
   const teachers=CMS.teachers||[];
   document.getElementById('teacherGrid').innerHTML=teachers.map(t=>`<article class="student">${t.photo?`<img src="${t.photo}" alt="${escA(t.en)}">`:`<div class="initial">${escA((lang==='hi'?t.hi:t.en)||'?').charAt(0)}</div>`}<h3>${escA(lang==='hi'?t.hi:t.en)}</h3><p>${escA(lang==='hi'?(t.roleHi||''):(t.roleEn||''))}</p></article>`).join('');
   document.getElementById('teacherEmpty').style.display=teachers.length?'none':'';
