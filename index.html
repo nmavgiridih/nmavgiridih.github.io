@@ -608,7 +608,7 @@ function cmsRenderAdmin(){
     const dataUrl=await fileToDataURL(file,file.type.startsWith('image/')?1400:0);
     PENDING_UPLOADS.push({path,base64:dataUrl.split(',')[1]});
     const isVid=file.type.startsWith('video/');
-    CMS_EDIT.gallery.push({type:isVid?'video':'photo',src:path,poster:isVid?null:dataUrl,capEn:gcap.value||file.name,capHi:gcapHi.value||gcap.value||file.name,_preview:dataUrl});
+    CMS_EDIT.gallery.unshift({type:isVid?'video':'photo',src:path,poster:isVid?null:dataUrl,capEn:gcap.value||file.name,capHi:gcapHi.value||gcap.value||file.name,_preview:dataUrl});
     cmsRenderAdmin();cmsPreview();cmsStatus('Added. Publish karne par file website par upload hogi.',true)}));
   root.appendChild(g);
   // News
