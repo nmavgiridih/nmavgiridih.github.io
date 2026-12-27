@@ -61,7 +61,6 @@ footer .mapsview{color:#eaf6f6}
 @media(min-width:641px){html[lang="en"] .tagline h2{white-space:nowrap}}
 .tagline p{margin:0;line-height:1.5;font-size:clamp(13px,1.08vw,15.5px)}
 main{max-width:none;margin:0;padding:10px 38px 110px}
-.blurphoto img{filter:blur(9px);transform:scale(1.15)}
 .locpin{display:inline-block;animation:locpop 1.6s ease-in-out infinite}
 @keyframes locpop{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
 .iglink{display:inline-flex;align-items:center;gap:8px;font-weight:bold;text-decoration:none}
@@ -412,12 +411,12 @@ function render(){
     APPROACH.map((a,i)=>`<article class="card"><img src="${a[0]}" alt="${lang==='hi'?a[2]:a[1]}"><div class="overlay"><div class="icon">${ICONS[i]}</div><h3>${lang==='hi'?a[2]:a[1]}</h3><p>${lang==='hi'?a[4]:a[3]}</p></div></article>`).join('')+'</div>';
   ['approachHome','approachAbout','approachPrograms'].forEach(id=>document.getElementById(id).innerHTML=approach);
   const escA=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-  const studentCard=(s,blur)=>`<article class="student${blur?' blurphoto':''}">${s.photo?`<img src="${s.photo}" alt="${escA(s.en)}">`:`<div class="initial">${escA((lang==='hi'?s.hi:s.en)||'?').charAt(0)}</div>`}<h3>${escA(lang==='hi'?s.hi:s.en)}</h3><p>${lang==='hi'?'कक्षा':'Class'} ${escA(s.cls)}</p><span class="chip">${s.disability==='Blind'?(lang==='hi'?'नेत्रहीन':'Blind'):'DHH'}</span></article>`;
+  const studentCard=(s)=>`<article class="student">${s.photo?`<img src="${s.photo}" alt="${escA(s.en)}">`:`<div class="initial">${escA((lang==='hi'?s.hi:s.en)||'?').charAt(0)}</div>`}<h3>${escA(lang==='hi'?s.hi:s.en)}</h3><p>${lang==='hi'?'कक्षा':'Class'} ${escA(s.cls)}</p><span class="chip">${s.disability==='Blind'?(lang==='hi'?'नेत्रहीन':'Blind'):'DHH'}</span></article>`;
   const dhh=CMS.students.filter(x=>x.disability!=='Blind'),blind=CMS.students.filter(x=>x.disability==='Blind');
   document.getElementById('studentGrid').innerHTML=dhh.map(x=>studentCard(x)).join('');
   document.getElementById('blindGrid').innerHTML=blind.map(x=>studentCard(x)).join('');
   document.getElementById('blindEmpty').style.display=blind.length?'none':'';
-  document.getElementById('studentPreview').innerHTML=CMS.students.slice(0,2).map(x=>studentCard(x,true)).join('');
+  document.getElementById('studentPreview').innerHTML=CMS.students.slice(0,2).map(x=>studentCard(x)).join('');
   const teachers=CMS.teachers||[];
   document.getElementById('teacherGrid').innerHTML=teachers.map(t=>`<article class="student">${t.photo?`<img src="${t.photo}" alt="${escA(t.en)}">`:`<div class="initial">${escA((lang==='hi'?t.hi:t.en)||'?').charAt(0)}</div>`}<h3>${escA(lang==='hi'?t.hi:t.en)}</h3><p>${escA(lang==='hi'?(t.roleHi||''):(t.roleEn||''))}</p></article>`).join('');
   document.getElementById('teacherEmpty').style.display=teachers.length?'none':'';
