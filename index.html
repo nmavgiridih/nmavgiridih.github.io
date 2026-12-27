@@ -51,14 +51,15 @@ header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px
 footer .mapsview{color:#eaf6f6}
 .newshead{font-size:clamp(32px,3.2vw,44px);line-height:1.2;margin:34px 0 18px;color:#12333a}
 .tabs.big button{font-size:21px;padding:17px 38px}
-.hero>img{width:100%;display:block;aspect-ratio:2.2/1;max-height:76vh;object-fit:cover;object-position:center 88%}
-.heroname{position:absolute;top:2%;left:0;right:0;text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7);padding:0 12px}
-.heroname h1{margin:0;font-size:clamp(24px,3.8vw,50px);line-height:1.08}
-.heroname p{margin:8px 0;font-size:clamp(12px,1.35vw,18px)}
+.hero>img{width:100%;display:block;aspect-ratio:2.38/1;object-fit:cover;object-position:center 74%}
+.heroname{position:absolute;top:3%;left:0;right:0;text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7);padding:0 12px}
+.heroname h1{margin:0;font-size:clamp(24px,3.55vw,52px);line-height:1.08}
+.heroname p{margin:8px 0;font-size:clamp(12px,1.05vw,16px)}
 .heroname a{color:#fff;text-decoration:underline;text-underline-offset:3px}
-.tagline{position:absolute;left:38px;bottom:-62px;z-index:5;width:min(640px,calc(100vw - 28px));background:rgba(10,10,10,.58);backdrop-filter:blur(7px);color:#fff;border-radius:20px;padding:20px 26px 22px}
-.tagline h2{margin:0 0 9px;color:#ffe9c4;font-size:clamp(19px,1.5vw,21.5px);line-height:1.25;white-space:normal;overflow-wrap:break-word}
-.tagline p{margin:0;line-height:1.5;font-size:16.5px}
+.tagline{position:absolute;left:2.5vw;bottom:-50px;z-index:5;width:min(42vw,calc(100vw - 28px));background:rgba(10,10,10,.58);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);color:#fff;border-radius:20px;padding:clamp(12px,1.25vw,18px) clamp(14px,1.53vw,22px) clamp(13px,1.39vw,20px)}
+.tagline h2{margin:0 0 8px;color:#ffe9c4;font-size:min(22px,1.35vw);line-height:1.25;letter-spacing:-.2px;white-space:normal;overflow-wrap:break-word}
+@media(min-width:641px){html[lang="en"] .tagline h2{white-space:nowrap}}
+.tagline p{margin:0;line-height:1.5;font-size:clamp(13px,1.08vw,15.5px)}
 main{max-width:none;margin:0;padding:10px 38px 110px}
 .blurphoto img{filter:blur(9px);transform:scale(1.15)}
 .locpin{display:inline-block;animation:locpop 1.6s ease-in-out infinite}
@@ -141,7 +142,7 @@ footer a{color:#eaf6f6;text-decoration:none}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.footgrid{grid-template-columns:1fr 1fr}.aboutgrid,.grid2{grid-template-columns:1fr}}
 @media(max-width:640px){main{padding:10px 16px 110px}.wrap{padding:0 16px}.footgrid{padding:0 16px}header{padding:10px 16px}.schoolname{font-size:13px;white-space:normal}.donatehead{padding:9px 12px;font-size:14px}.logo{width:38px;height:38px}
 .hero>img{aspect-ratio:1/1;max-height:68vh;object-position:40% 92%}.tagline{left:14px;width:calc(100vw - 28px);bottom:-74px;padding:16px 18px}
-.tagline h2{white-space:normal;font-size:20px}.hero{margin-bottom:104px}
+.tagline h2{white-space:normal;font-size:20px}.tagline p{font-size:15px}.hero{margin-bottom:104px}
 .cards{grid-template-columns:1fr 1fr;gap:10px}.card h3{font-size:19px}.card p{font-size:13.5px}.card .overlay{padding:40px 13px 13px}
 .students.home{grid-template-columns:1fr 1fr;gap:12px}.student{padding:18px 8px}.student img,.initial{width:84px;height:84px}.student h3{font-size:18px}
 .gallerycols{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr}.langtoggle button{padding:7px 10px}}
