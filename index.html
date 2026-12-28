@@ -303,7 +303,7 @@ footer a{color:#eaf6f6;text-decoration:none}
 <section class="page" id="page-teachers">
   <p class="eyebrow" data-en="Teachers" data-hi="शिक्षक">Teachers</p>
   <h2 class="big" data-en="Our teachers" data-hi="हमारे शिक्षक">Our teachers</h2>
-  <div class="students" id="teacherGrid"></div><div class="panel" id="teacherEmpty" data-en="Teacher profiles coming soon." data-hi="शिक्षकों के परिचय जल्द उपलब्ध होंगे।"></div>
+  <div id="teacherGrid"></div><div class="panel" id="teacherEmpty" data-en="Teacher profiles coming soon." data-hi="शिक्षकों के परिचय जल्द उपलब्ध होंगे।"></div>
 </section>
 
 <section class="page" id="page-gallery">
@@ -459,7 +459,9 @@ function render(){
   document.getElementById('studentAllDhh').innerHTML=stuAll('dhh',dhh,'Deaf and hard-of-hearing students','मूकबधिर एवं कम सुनने वाले विद्यार्थी');
   document.getElementById('studentAllBlind').innerHTML=stuAll('blind',blind,'Blind and visually impaired students','नेत्रहीन एवं दृष्टिबाधित विद्यार्थी');
   const teachers=CMS.teachers||[];
-  document.getElementById('teacherGrid').innerHTML=teachers.map(t=>`<article class="student">${t.photo?`<img src="${t.photo}" alt="${escA(t.en)}">`:`<div class="initial">${escA((lang==='hi'?t.hi:t.en)||'?').charAt(0)}</div>`}<h3>${escA(lang==='hi'?t.hi:t.en)}</h3><p>${escA(lang==='hi'?(t.roleHi||''):(t.roleEn||''))}</p></article>`).join('');
+  const tcard=t=>`<article class="student">${t.photo?`<img src="${t.photo}" alt="${escA(t.en)}">`:`<div class="initial">${escA((t.en||'?').split(' ').map(w=>w.charAt(0)).slice(0,2).join(''))}</div>`}<h3>${escA(lang==='hi'?t.hi:t.en)}</h3><p>${escA(lang==='hi'?(t.roleHi||''):(t.roleEn||''))}</p></article>`;
+  const tgroup=(key,headEn,headHi)=>{const list=teachers.filter(t=>(t.group||'dhh')===key);return list.length?`<div class="studentallhead" style="margin-top:28px"><span class="sidepill">${lang==='hi'?headHi:headEn}</span></div><div class="studentallgrid">${list.map(tcard).join('')}</div>`:'';};
+  document.getElementById('teacherGrid').innerHTML=tgroup('dhh','Deaf and Hard of Hearing School','मूकबधिर विद्यालय')+tgroup('blind','Blind and Visually Impaired School','नेत्रहीन विद्यालय')+tgroup('support','Support Staff','सहायक कर्मचारी');
   document.getElementById('teacherEmpty').style.display=teachers.length?'none':'';
   const igBadge=id=>`<span class="badge"><svg class="igbadge" viewBox="0 0 24 24" aria-label="Instagram"><defs><linearGradient id="ig${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#ig${id})"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.35" fill="#fff"/></svg> @nmav_foundation</span>`;
   const gcard=(g,i)=>`<div class="gcard${g.type==='video'?'':' photo'}" data-cap-en="${escA(g.capEn)}" data-cap-hi="${escA(g.capHi)}"><div class="imgwrap">${g.type==='video'?`<video preload="metadata" playsinline ${g.poster?`poster="${g.poster}"`:''} src="${g._preview||g.src}"></video>`:`<img src="${g._preview||g.src}" alt="${escA(g.capEn)}">`}${igBadge(i)}</div><div class="cap">${g.type==='video'?'▶ ':''}${escA(lang==='hi'?g.capHi:g.capEn)}</div></div>`;
