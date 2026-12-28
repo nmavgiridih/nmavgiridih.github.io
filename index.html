@@ -235,6 +235,18 @@ footer a{color:#eaf6f6;text-decoration:none}
 .guardshake{animation:guardShake .45s ease}
 @keyframes guardShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
 .guardback{display:block;margin:14px auto 0;background:none;border:0;color:#0b5a5a;font-size:15px;text-decoration:underline;cursor:pointer;font-family:Georgia,serif}
+
+.needgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.needcard{background:#fff;border:1px solid #e8dcbf;border-radius:18px;padding:26px 18px;text-align:center;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(0,0,0,.06);transition:transform .2s}
+.needcard:hover{transform:translateY(-4px)}
+.needcard .ic{font-size:44px}
+.needcard h3{margin:10px 0 6px;font-size:20px}
+.needcard p{color:#3d5a5a;font-size:14.5px;line-height:1.55;margin:0}
+.needbadge{display:inline-block;margin-top:14px;background:#fdf3e0;color:#8a6d3b;border-radius:999px;padding:5px 16px;font-size:13px;font-weight:bold}
+.needbadge.done{background:#e3f2e6;color:#1e6b34}
+.needphoto{width:100%;max-width:640px;border-radius:18px;display:block;margin:18px 0}
+.needplaceholder{width:100%;max-width:640px;aspect-ratio:16/9;border:2px dashed #d8c9a8;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#8a6d3b;background:#fdf8ec;margin:18px 0;text-align:center;padding:20px;box-sizing:border-box}
+@media(max-width:800px){.needgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -297,6 +309,14 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';window.scro
       <div class="viewrow" style="margin-top:24px"><div class="grow"><div class="flash" onclick="location.hash=(window._flashBraille?'#braille-day':'#news')" role="button" id="flashCard"></div></div><a class="bigviewall" href="#news" data-en="View all →" data-hi="सभी देखें →">View all →</a></div>
 <div style="margin-top:44px"><div class="kicker" data-en="Latest in our field" data-hi="हमारे क्षेत्र की ताज़ा खबरें">Latest in our field</div><h2 data-en="News, Research &amp; Innovation" data-hi="समाचार, शोध व नवाचार">News, Research &amp; Innovation</h2><div class="artgrid" id="articleGrid"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:26px"><h3 style="margin:0;font-size:24px" data-en="Watch" data-hi="देखें">Watch</h3><a href="#videos" style="font-weight:bold;color:#0b5a5a" data-en="View all →" data-hi="सभी देखें →">View all →</a></div><div id="videoRows"></div></div>
     </div>
+
+    <div class="sec">
+      <div class="kicker" data-en="Support Our School" data-hi="हमारे विद्यालय का सहयोग करें">Support Our School</div>
+      <h2 class="big" style="margin:4px 0" data-en="Needs of Our Little World" data-hi="हमारी छोटी-सी दुनिया की ज़रूरतें">Needs of Our Little World</h2>
+      <p style="color:#666;margin:0" data-en="Small needs, big help for our children" data-hi="छोटी-छोटी ज़रूरतें, बच्चों के लिए बड़ी मदद">Small needs, big help for our children</p>
+      <div class="needgrid" id="needHome"></div>
+      <div style="text-align:center;margin-top:26px"><a class="bigviewall" href="#needs" data-en="View All Needs →" data-hi="सभी ज़रूरतें देखें →">View All Needs →</a></div>
+    </div>
   </main>
   <div class="orangeband"><div class="wrap">
     <div style="flex:1;min-width:280px"><h2 data-en="Help a child learn, grow and belong." data-hi="बच्चे के सीखने, बढ़ने और अपनापन पाने में मदद करें।">Help a child learn, grow and belong.</h2>
@@ -353,6 +373,14 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';window.scro
   <div id="holidayList"></div>
 </section>
 
+
+<section class="page" id="page-needs">
+  <div class="kicker" data-en="Support Our School" data-hi="हमारे विद्यालय का सहयोग करें">Support Our School</div>
+  <h2 class="big" data-en="Needs of Our Little World" data-hi="हमारी छोटी-सी दुनिया की ज़रूरतें">Needs of Our Little World</h2>
+  <p data-en="These are the things our school and children truly need right now. Tap any need to see the real picture and detail — and help if you can." data-hi="ये वो चीजें हैं जिनकी हमारे विद्यालय और बच्चों को अभी सच में ज़रूरत है। किसी भी ज़रूरत पर tap करके असली photo और detail देखें — और हो सके तो मदद करें।">These are the things our school and children truly need right now. Tap any need to see the real picture and detail — and help if you can.</p>
+  <div class="needgrid" id="needAll"></div>
+</section>
+<section class="page" id="page-need-detail"><div id="needDetail"></div></section>
 <section class="page" id="page-videos">
   <p class="eyebrow" data-en="Watch" data-hi="देखें">Watch</p>
   <h2 class="big" data-en="Videos from our field" data-hi="हमारे क्षेत्र के वीडियो">Videos from our field</h2>
@@ -554,7 +582,7 @@ function route(){
   document.querySelectorAll('iframe').forEach(f=>{const src=f.src;f.src='';f.src=src;});
   document.querySelectorAll('video').forEach(v=>v.pause());
   let page=(location.hash||'#home').slice(1);
-  if(!NAV.some(n=>n[0]===page)&&page!=='students-dhh'&&page!=='students-blind'&&page!=='videos'&&page!=='braille-day')page='home';
+  if(!NAV.some(n=>n[0]===page)&&page!=='students-dhh'&&page!=='students-blind'&&page!=='videos'&&page!=='braille-day'&&page!=='needs'&&page!=='need-detail')page='home';
   document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('active',s.id==='page-'+page));
   document.getElementById('submain').style.display=page==='home'?'none':'block';
   window.scrollTo(0,0);
@@ -786,5 +814,35 @@ document.querySelectorAll('[data-staff-login]').forEach(a=>a.addEventListener('c
   window.route();
 })();
 </script>
+
+<script>
+var NEEDS=[
+ {id:'solar-lights',icon:'☀️',en:'Solar Lights',hi:'सोलर लाइट',descEn:'Solar lights for the campus, so children stay safe and can study at night.',descHi:'Campus में solar lights, ताकि बच्चे रात में सुरक्षित रहें और पढ़ सकें।',detailEn:'Our campus solar lights are damaged and the school goes dark at night. New solar lights will keep our residential children safe and help them study in the evening.',detailHi:'हमारे campus की solar lights खराब हैं और रात में विद्यालय में अंधेरा रहता है। नई solar lights से आवासीय बच्चे सुरक्षित रहेंगे और शाम को पढ़ सकेंगे।',photo:null,status:'needed'},
+ {id:'water-tank',icon:'💧',en:'Water Tank',hi:'वॉटर टैंक',descEn:'A clean water tank for drinking and daily use of the children.',descHi:'बच्चों के पीने और रोज़ के इस्तेमाल के लिए साफ़ पानी का tank।',detailEn:'Our water tank is damaged, making clean water storage difficult for the children. A new tank will ensure safe drinking water every day.',detailHi:'हमारा water tank खराब है, जिससे बच्चों के लिए साफ़ पानी रखना मुश्किल होता है। नया tank हर दिन सुरक्षित पीने का पानी देगा।',photo:null,status:'needed'},
+ {id:'boundary-wall',icon:'🧱',en:'Boundary Wall & Fencing',hi:'बाउंड्री वॉल व फेंसिंग',descEn:'A boundary wall around the school for the safety of our children.',descHi:'बच्चों की सुरक्षा के लिए विद्यालय के चारों ओर boundary wall।',detailEn:'Our school needs a proper boundary wall and fencing so that our blind and deaf children can move, play and learn safely inside the campus.',detailHi:'हमारे विद्यालय को सही boundary wall और fencing चाहिए, ताकि नेत्रहीन और मूक-बधिर बच्चे campus के अंदर सुरक्षित चल-फिर, खेल और सीख सकें।',photo:null,status:'needed'}
+];
+function needCard(n){
+  var done=n.status==='fulfilled';
+  return '<a class="needcard" href="#need-detail" onclick="showNeed(\''+n.id+'\')"><div class="ic">'+n.icon+'</div><h3>'+(lang==='hi'?n.hi:n.en)+'</h3><p>'+(lang==='hi'?n.descHi:n.descEn)+'</p><span class="needbadge'+(done?' done':'')+'">'+(done?(lang==='hi'?'पूरी हो गई ✓':'Fulfilled ✓'):(lang==='hi'?'ज़रूरत है':'Needed'))+'</span></a>';
+}
+function renderNeeds(){
+  var h=document.getElementById('needHome'),a=document.getElementById('needAll');
+  if(h)h.innerHTML=NEEDS.slice(0,3).map(needCard).join('');
+  if(a)a.innerHTML=NEEDS.map(needCard).join('');
+}
+function showNeed(id){
+  var n=NEEDS.filter(function(x){return x.id===id;})[0]||NEEDS[0];
+  var photo=n.photo?'<img class="needphoto" src="'+n.photo+'" alt="">':'<div class="needplaceholder">'+(lang==='hi'?'📷 यहाँ स्कूल की असली photo जल्द आएगी':'📷 Real photo from our school coming soon')+'</div>';
+  document.getElementById('needDetail').innerHTML=
+   '<a class="backstudents" href="#needs">'+(lang==='hi'?'← सभी ज़रूरतों पर वापस':'← Back to all needs')+'</a>'
+   +'<div style="font-size:52px;margin-top:18px">'+n.icon+'</div>'
+   +'<h2 class="big" style="margin:6px 0">'+(lang==='hi'?n.hi:n.en)+'</h2>'
+   +photo
+   +'<p style="font-size:17px;line-height:1.7;max-width:640px">'+(lang==='hi'?n.detailHi:n.detailEn)+'</p>'
+   +'<p><a class="bigviewall" href="#donate">'+(lang==='hi'?'इस ज़रूरत में मदद करें →':'Help with this need →')+'</a></p>';
+}
+var _origSetLang=setLang;
+setLang=function(l){_origSetLang(l);renderNeeds();};
+renderNeeds();
+</script>
 </body>
-</html>
