@@ -102,10 +102,12 @@ h2.big{font-size:clamp(30px,3.4vw,46px);margin:0 0 22px;color:#12333a;line-heigh
 .studentsides{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;margin-top:28px}
 .studentside{text-align:center;min-width:0}
 .tsec{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#555;border-bottom:1px solid #ddd8c8;padding-bottom:8px;margin:34px 0 20px;text-align:left}
-.tprincipal{text-align:center;margin:0 auto 24px;max-width:340px}
-.tprincipal .initial,.tprincipal img{width:118px;height:118px;border:3px solid #b08d4f}
-.tprincipal h3{font-size:24px;margin:12px 0 2px}
-.tprincipal p{font-size:13px;color:#8a6d3b;letter-spacing:1.5px;text-transform:uppercase;margin:0}
+.tprincipal{text-align:center;margin:0 auto 26px;max-width:300px;background:#fff;border:1px solid #e0d6bd;border-top:4px solid #8a6d3b;border-radius:10px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.10)}
+.tprincipal .tphoto{background:#ece5d8;padding:26px 0 18px}
+.tprincipal .initial,.tprincipal img{width:104px;height:104px;border:3px solid #b08d4f;font-size:32px}
+.tprincipal .tbody{padding:16px 14px 20px}
+.tprincipal h3{font-size:21px;margin:0}
+.tprincipal p{font-size:12px;color:#8a6d3b;letter-spacing:1.5px;text-transform:uppercase;margin:4px 0 0}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,220px));gap:16px;justify-content:center}
 .tcard{background:#fff;border:1px solid #e6e0d2;border-radius:8px;padding:22px 12px;text-align:center}
 .tcard .initial,.tcard img{width:84px;height:84px;font-size:28px}
@@ -470,7 +472,7 @@ function render(){
   document.getElementById('studentAllBlind').innerHTML=stuAll('blind',blind,'Blind and visually impaired students','नेत्रहीन एवं दृष्टिबाधित विद्यार्थी');
   const teachers=CMS.teachers||[];
   const tinner=t=>`${t.photo?`<img src="${t.photo}" alt="${escA(t.en)}">`:`<div class="initial">${escA((t.en||'?').split(' ').map(w=>w.charAt(0)).slice(0,2).join(''))}</div>`}<h3>${escA(lang==='hi'?t.hi:t.en)}</h3><p>${escA(lang==='hi'?(t.roleHi||''):(t.roleEn||''))}</p>`;
-  const tgroup=(key,headEn,headHi)=>{const list=teachers.filter(t=>(t.group||'dhh')===key);if(!list.length)return'';const head=`<div class="tsec">${lang==='hi'?headHi:headEn}</div>`;if(key==='support')return head+`<div class="tgrid">${list.map(t=>`<article class="tcard">${tinner(t)}</article>`).join('')}</div>`;const prin=list[0],rest=list.slice(1);return head+`<div class="tprincipal">${tinner(prin)}</div>`+(rest.length?`<div class="tgrid">${rest.map(t=>`<article class="tcard">${tinner(t)}</article>`).join('')}</div>`:'');};
+  const tgroup=(key,headEn,headHi)=>{const list=teachers.filter(t=>(t.group||'dhh')===key);if(!list.length)return'';const head=`<div class="tsec">${lang==='hi'?headHi:headEn}</div>`;if(key==='support')return head+`<div class="tgrid">${list.map(t=>`<article class="tcard">${tinner(t)}</article>`).join('')}</div>`;const prin=list[0],rest=list.slice(1);return head+`<div class="tprincipal"><div class="tphoto">${prin.photo?`<img src="${prin.photo}" alt="${escA(prin.en)}">`:`<div class="initial">${escA((prin.en||'?').split(' ').map(w=>w.charAt(0)).slice(0,2).join(''))}</div>`}</div><div class="tbody"><h3>${escA(lang==='hi'?prin.hi:prin.en)}</h3><p>${escA(lang==='hi'?(prin.roleHi||''):(prin.roleEn||''))}</p></div></div>`+(rest.length?`<div class="tgrid">${rest.map(t=>`<article class="tcard">${tinner(t)}</article>`).join('')}</div>`:'');};
   document.getElementById('teacherGrid').innerHTML=tgroup('dhh','Deaf and Hard of Hearing School','मूकबधिर विद्यालय')+tgroup('blind','Blind and Visually Impaired School','नेत्रहीन विद्यालय')+tgroup('support','Support Staff','सहायक कर्मचारी');
   document.getElementById('teacherEmpty').style.display=teachers.length?'none':'';
   const igBadge=id=>`<span class="badge"><svg class="igbadge" viewBox="0 0 24 24" aria-label="Instagram"><defs><linearGradient id="ig${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#ig${id})"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.35" fill="#fff"/></svg> @nmav_foundation</span>`;
