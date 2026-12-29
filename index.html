@@ -223,7 +223,7 @@ footer a{color:#eaf6f6;text-decoration:none}
 #guardLock.open{display:flex}
 .guardbox{text-align:center;max-width:420px;width:100%}
 .guardstage{position:relative;display:inline-block}
-.guardbox video{height:min(46vh,380px);display:block;mix-blend-mode:multiply;filter:drop-shadow(0 16px 14px rgba(0,0,0,.28))}
+.guardbox video{height:min(46vh,380px);display:block;filter:drop-shadow(0 18px 16px rgba(0,0,0,.30))}
 @keyframes guardBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
 .guardbubble{position:absolute;top:2%;left:56%;width:max-content;max-width:230px;background:#fff;border:2px solid #8a6d3b;border-radius:18px;padding:10px 16px;font-size:16.5px;font-weight:bold;text-align:left;animation:guardPop .55s ease 1.6s both;transform-origin:bottom left;z-index:2}
 .guardbubble:after{content:"";position:absolute;left:14px;bottom:-9px;width:16px;height:16px;background:#fff;border-right:2px solid #8a6d3b;border-bottom:2px solid #8a6d3b;transform:rotate(45deg)}
@@ -778,7 +778,7 @@ document.querySelectorAll('[data-staff-login]').forEach(a=>a.addEventListener('c
 </script><div id="guardLock" role="dialog" aria-label="Password required">
   <div class="guardbox" id="guardBox">
     <div class="guardstage">
-      <video id="guardImg" src="assets/guard-boy.mp4" muted playsinline preload="auto"></video>
+      <video id="guardImg" muted playsinline preload="auto"><source src="assets/guard-boy.webm" type="video/webm"><source src="assets/guard-boy.mp4" type="video/mp4"></video>
       <span class="guardbubble" id="guardBubble">✋ Stop! I am the guard. Please enter the password.</span>
     </div>
     <div style="height:14px"></div>
