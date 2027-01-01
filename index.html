@@ -407,6 +407,7 @@ img,video,iframe{max-width:100%}
 </section>
 
 
+<section class="page" id="page-approach-detail"><div id="approachDetail"></div></section>
 <section class="page" id="page-needs">
   <div class="kicker" data-en="Support Our School" data-hi="हमारे विद्यालय का सहयोग करें">Support Our School</div>
   <h2 class="big" data-en="Needs of Our Little World" data-hi="हमारी छोटी-सी दुनिया की ज़रूरतें">Needs of Our Little World</h2>
@@ -505,10 +506,13 @@ window.CMS={"students": [{"en": "Aayush Kumar", "hi": "आयुष कुमा
 fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.students){window.CMS=d;render();}}).catch(()=>{});
 const NAV=[['home','Home','होम'],['about','About','हमारे बारे में'],['programs','Programs','कार्यक्रम'],['students','Students','विद्यार्थी'],['teachers','Teachers','शिक्षक'],['gallery','Gallery','गैलरी'],['news','News & Events','समाचार व कार्यक्रम'],['donate','Donate','दान करें'],['contact','Contact','संपर्क']];
 const APPROACH=[
-['assets/approach-sign.jpg','Indian Sign Language','भारतीय सांकेतिक भाषा','Daily communication and lessons in Indian Sign Language, visual learning at every step.','भारतीय सांकेतिक भाषा में दैनिक संवाद और पाठ, हर कदम पर दृश्य आधारित शिक्षा।'],
-['assets/approach-braille.jpg','Braille & tactile learning','ब्रेल और स्पर्श आधारित शिक्षा','Braille literacy, tactile maps and hands-on materials for visually impaired students.','दृष्टिबाधित विद्यार्थियों के लिए ब्रेल साक्षरता, स्पर्श मानचित्र और व्यावहारिक सामग्री।'],
-['assets/approach-care.jpg','Safe residential care','सुरक्षित आवासीय देखभाल','A home-like belonging — meals, rest, routine and caring staff.','घर जैसा अपनापन — भोजन, आराम, दिनचर्या और देखभाल करने वाले कर्मचारी।'],
-['assets/approach-art.jpg','Art, sports & life skills','कला, खेल और जीवन कौशल','Craft, dance, games and everyday independence skills.','शिल्प, नृत्य, खेल और दैनिक आत्मनिर्भरता के कौशल।']];
+['assets/approach-sign.jpg','Indian Sign Language','भारतीय सांकेतिक भाषा','Daily communication and lessons in Indian Sign Language, visual learning at every step.','भारतीय सांकेतिक भाषा में दैनिक संवाद और पाठ, हर कदम पर दृश्य आधारित शिक्षा।','sign'],
+['assets/approach-braille.jpg','Braille & tactile learning','ब्रेल और स्पर्श आधारित शिक्षा','Braille literacy, tactile maps and hands-on materials for visually impaired students.','दृष्टिबाधित विद्यार्थियों के लिए ब्रेल साक्षरता, स्पर्श मानचित्र और व्यावहारिक सामग्री।','braille'],
+['assets/approach-care.jpg','Safe residential care','सुरक्षित आवासीय देखभाल','A home-like belonging — meals, rest, routine and caring staff.','घर जैसा अपनापन — भोजन, आराम, दिनचर्या और देखभाल करने वाले कर्मचारी।','care'],
+['assets/approach-art.jpg','Art, sports & life skills','कला, खेल और जीवन कौशल','Craft, dance, games and everyday independence skills.','शिल्प, नृत्य, खेल और दैनिक आत्मनिर्भरता के कौशल।','art']];
+const APPROACH_CONTENT={
+sign:{videos:[{id:'-WRtM-BgNag',en:'Learn Indian Sign Language — Basic ISL Course, Day 1 (PM e-Vidya)',hi:'भारतीय सांकेतिक भाषा सीखें — बेसिक ISL कोर्स, दिन 1 (PM e-Vidya)'}],news:[]},
+braille:{videos:[],news:[]},care:{videos:[],news:[]},art:{videos:[],news:[]}};
 const IMPORTANT=[
 ['2027-01-04','World Braille Day','विश्व ब्रेल दिवस'],['2027-03-03','World Hearing Day','विश्व श्रवण दिवस'],
 ['2027-06-27','Helen Keller Day','हेलेन केलर दिवस'],['2027-09-23','International Day of Sign Languages','अंतर्राष्ट्रीय सांकेतिक भाषा दिवस'],
@@ -532,8 +536,17 @@ function render(){
     NAV.map(n=>`<a href="#${n[0]}" onclick="document.getElementById('drawer').classList.remove('open')">${lang==='hi'?n[2]:n[1]}</a>`).join('');
   
   const ICONS=['✋','📖','⌂','✦'];const approach=`<p class="eyebrow">${lang==='hi'?'हमारा दृष्टिकोण':'Our Approach'}</p><h2 class="big">${lang==='hi'?'हर बच्चे की जरूरत के अनुरूप शिक्षा':'Education shaped around every child'}</h2><div class="cards">`+
-    APPROACH.map((a,i)=>`<article class="card"><img src="${a[0]}" alt="${lang==='hi'?a[2]:a[1]}"><div class="overlay"><div class="icon">${ICONS[i]}</div><h3>${lang==='hi'?a[2]:a[1]}</h3><p>${lang==='hi'?a[4]:a[3]}</p></div></article>`).join('')+'</div>';
+    APPROACH.map((a,i)=>`<a class="card" href="#approach-${a[5]}" style="text-decoration:none;color:inherit;display:block"><img src="${a[0]}" alt="${lang==='hi'?a[2]:a[1]}"><div class="overlay"><div class="icon">${ICONS[i]}</div><h3>${lang==='hi'?a[2]:a[1]}</h3><p>${lang==='hi'?a[4]:a[3]}</p><p style="font-weight:700">${lang==='hi'?'वीडियो व समाचार देखें →':'Watch videos & news →'}</p></div></a>`).join('')+'</div>';
   ['approachHome','approachAbout','approachPrograms'].forEach(id=>document.getElementById(id).innerHTML=approach);
+  const apKey=(location.hash||'').replace('#approach-','');
+  const ap=APPROACH.find(a=>a[5]===apKey);
+  if(ap){const c=APPROACH_CONTENT[apKey]||{videos:[],news:[]};
+    document.getElementById('approachDetail').innerHTML=
+    `<p class="eyebrow">${lang==='hi'?'हमारा दृष्टिकोण':'Our Approach'}</p><h2 class="big">${lang==='hi'?ap[2]:ap[1]}</h2><p>${lang==='hi'?ap[4]:ap[3]}</p>`+
+    `<h3 style="margin-top:28px">${lang==='hi'?'वीडियो':'Videos'}</h3>`+
+    (c.videos.length?c.videos.map(v=>`<div style="margin:16px 0"><div style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${lang==='hi'?v.hi:v.en}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p style="font-weight:600;margin-top:10px">${lang==='hi'?v.hi:v.en}</p></div>`).join(''):`<p>${lang==='hi'?'वीडियो जल्द आएँगे।':'Videos coming soon.'}</p>`)+
+    `<h3 style="margin-top:28px">${lang==='hi'?'समाचार':'News'}</h3>`+
+    (c.news.length?c.news.map(n=>`<div class="panel" style="margin:12px 0"><h4>${lang==='hi'?n.hi:n.en}</h4><p>${lang==='hi'?n.descHi:n.descEn}</p>${n.url?`<a href="${n.url}" target="_blank" rel="noopener">${lang==='hi'?'और पढ़ें →':'Read more →'}</a>`:''}</div>`).join(''):`<p>${lang==='hi'?'समाचार जल्द आएँगे।':'News coming soon.'}</p>`);}
   const escA=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
   const studentCard=(s)=>`<article class="student">${s.photo?`<img src="${s.photo}" alt="${escA(s.en)}">`:`<div class="initial">${escA((lang==='hi'?s.hi:s.en)||'?').charAt(0)}</div>`}<h3>${escA(lang==='hi'?s.hi:s.en)}</h3><p>${lang==='hi'?'कक्षा':'Class'} ${escA(s.cls)}</p><span class="chip">${s.disability==='Blind'?(lang==='hi'?'नेत्रहीन':'Blind'):'DHH'}</span></article>`;
   const dhh=CMS.students.filter(x=>x.disability!=='Blind'),blind=CMS.students.filter(x=>x.disability==='Blind');
@@ -615,7 +628,8 @@ function route(){
   document.querySelectorAll('iframe').forEach(f=>{const src=f.src;f.src='';f.src=src;});
   document.querySelectorAll('video').forEach(v=>v.pause());
   let page=(location.hash||'#home').slice(1);
-  if(!NAV.some(n=>n[0]===page)&&page!=='students-dhh'&&page!=='students-blind'&&page!=='videos'&&page!=='braille-day'&&page!=='needs'&&page!=='need-detail')page='home';
+  if(page.startsWith('approach-')){render();page='approach-detail';}
+  if(!NAV.some(n=>n[0]===page)&&page!=='students-dhh'&&page!=='students-blind'&&page!=='videos'&&page!=='braille-day'&&page!=='needs'&&page!=='need-detail'&&page!=='approach-detail')page='home';
   document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('active',s.id==='page-'+page));
   document.getElementById('submain').style.display=page==='home'?'none':'block';
   window.scrollTo(0,0);
