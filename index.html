@@ -230,7 +230,9 @@ footer a{color:#eaf6f6;text-decoration:none}
 #guardLock.open{display:flex}
 .guardbox{text-align:center;max-width:420px;width:100%}
 .guardstage{position:relative;display:inline-block}
-.guardbox video{height:min(46vh,380px);display:block;filter:drop-shadow(0 18px 16px rgba(0,0,0,.30))}
+.guardbox video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+.guardbox canvas{height:min(46vh,380px);display:block;filter:drop-shadow(0 18px 16px rgba(0,0,0,.22))}
+@media(max-width:560px){.guardbubble{left:48%;max-width:190px;font-size:15px}}
 @keyframes guardBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
 .guardbubble{position:absolute;top:2%;left:56%;width:max-content;max-width:230px;background:#fff;border:2px solid #8a6d3b;border-radius:18px;padding:10px 16px;font-size:16.5px;font-weight:bold;text-align:left;animation:guardPop .55s ease 1.6s both;transform-origin:bottom left;z-index:2}
 .guardbubble:after{content:"";position:absolute;left:14px;bottom:-9px;width:16px;height:16px;background:#fff;border-right:2px solid #8a6d3b;border-bottom:2px solid #8a6d3b;transform:rotate(45deg)}
@@ -785,7 +787,8 @@ document.querySelectorAll('[data-staff-login]').forEach(a=>a.addEventListener('c
 </script><div id="guardLock" role="dialog" aria-label="Password required">
   <div class="guardbox" id="guardBox">
     <div class="guardstage">
-      <video id="guardImg" muted playsinline preload="auto"><source src="assets/guard-boy.webm" type="video/webm"><source src="assets/guard-boy.mp4" type="video/mp4"></video>
+      <video id="guardImg" muted playsinline preload="auto"><source src="assets/guard-boy.mp4" type="video/mp4"></video>
+      <canvas id="guardCanvas" width="360" height="640" aria-label="Guard"></canvas>
       <span class="guardbubble" id="guardBubble">✋ Stop! I am the guard. Please enter the password.</span>
     </div>
     <div style="height:14px"></div>
@@ -806,6 +809,29 @@ document.querySelectorAll('[data-staff-login]').forEach(a=>a.addEventListener('c
       img=document.getElementById('guardImg'),wrong=document.getElementById('guardWrong'),
       inputs=[].slice.call(lock.querySelectorAll('.guardpin input')),pending=null;
   var _unlocked=false;function unlocked(){return _unlocked;}
+  /* Draw the guard on canvas with the cream video background keyed out,
+     so only the character shows on the page background (works on iPhone too). */
+  var cv=document.getElementById('guardCanvas'),cx=cv.getContext('2d',{willReadFrequently:true}),rafId=null;
+  function drawGuard(){
+    rafId=null;
+    if(!lock.classList.contains('open'))return;
+    if(img.readyState>=2){
+      cx.drawImage(img,0,0,cv.width,cv.height);
+      var fr=cx.getImageData(0,0,cv.width,cv.height),d=fr.data;
+      for(var i=0;i<d.length;i+=4){
+        var r=d[i],g=d[i+1],b=d[i+2];
+        var mx=r>g?(r>b?r:b):(g>b?g:b),mn=r<g?(r<b?r:b):(g<b?g:b),sat=mx-mn;
+        if(mx<150){d[i+3]=255;continue;}
+        var score=(mx-150)/80-Math.max(0,(r-b)-45)/60-Math.max(0,sat-55)/50;
+        var a=1-score;if(a<0)a=0;if(a>1)a=1;
+        d[i+3]=Math.round(a*255);
+      }
+      cx.putImageData(fr,0,0);
+    }
+    if(img.paused&&img.readyState>=2){try{img.play();}catch(e){}}
+    rafId=requestAnimationFrame(drawGuard);
+  }
+  function startGuard(){if(rafId===null)rafId=requestAnimationFrame(drawGuard);}
   function needsLock(page){return (page==='students'||page==='students-dhh'||page==='students-blind')&&!unlocked();}
   function show(target){
     pending=target;
@@ -813,7 +839,7 @@ document.querySelectorAll('[data-staff-login]').forEach(a=>a.addEventListener('c
     inputs.forEach(function(i){i.value='';});wrong.textContent='';
     var bub=document.getElementById('guardBubble');bub.textContent=(typeof lang!=='undefined'&&lang==='hi')?'✋ रुको! मैं गार्ड हूँ। कृपया पासवर्ड डालो।':'✋ Stop! I am the guard. Please enter the password.';
     bub.style.animation='none';void bub.offsetWidth;bub.style.animation='';
-    lock.classList.add('open');setTimeout(function(){inputs[0].focus();},80);
+    lock.classList.add('open');startGuard();setTimeout(function(){inputs[0].focus();},80);
   }
   function hide(){lock.classList.remove('open');try{img.pause();}catch(e){}}
   function tryOpen(){
@@ -834,6 +860,11 @@ document.querySelectorAll('[data-staff-login]').forEach(a=>a.addEventListener('c
       if(e.key==='Backspace'&&!inp.value&&idx>0)inputs[idx-1].focus();
       if(e.key==='Enter')tryOpen();
     });
+  });
+  /* Keep animating until password is entered or Back is pressed:
+     after the walk-in, loop the stop/expression/pointing part forever. */
+  img.addEventListener('timeupdate',function(){
+    if(lock.classList.contains('open')&&img.currentTime>=9.8){try{img.currentTime=2.5;img.play();}catch(e){}}
   });
   img.addEventListener('ended',function(){try{img.currentTime=2.5;img.play();}catch(e){}});
   document.getElementById('guardOpen').onclick=tryOpen;
