@@ -816,19 +816,19 @@ document.querySelectorAll('[data-staff-login]').forEach(a=>a.addEventListener('c
     rafId=null;
     if(!lock.classList.contains('open'))return;
     if(img.readyState>=2){
-      cx.filter='contrast(1.05) brightness(1.01)';
       cx.drawImage(img,0,0,cv.width,cv.height);
-      cx.filter='none';
       var fr=cx.getImageData(0,0,cv.width,cv.height),d=fr.data;
       for(var i=0;i<d.length;i+=4){
         var r=d[i],g=d[i+1],b=d[i+2];
         var mx=r>g?(r>b?r:b):(g>b?g:b),mn=r<g?(r<b?r:b):(g<b?g:b),sat=mx-mn;
-        if(mx<70){d[i+3]=255;continue;}
-        var score=(mx-165)/70-Math.max(0,(r-b)-38)/45-Math.max(0,sat-48)/40;
-        var a=(1-score)*1.5-0.25;
-        /* vignette/floor: warm grey, very low saturation = background at any lightness */
-        if(sat<68&&r>=g&&g>=b-6)a=Math.min(a,Math.max(0,(sat-52)/10));
-        if(a<0)a=0;if(a>1)a=1;
+        if(mx<150){d[i+3]=255;continue;}
+        var score=(mx-150)/80-Math.max(0,(r-b)-45)/60-Math.max(0,sat-55)/50;
+        var a=1-score;if(a<0)a=0;if(a>1)a=1;
+        /* only the far edges/corners: fade the beige vignette box away,
+           character in the middle stays exactly as the original */
+        var px=(i/4)%cv.width,py=Math.floor((i/4)/cv.width);
+        var ex=Math.min(px,cv.width-1-px)/26,ey=Math.min(py,cv.height-1-py)/26;
+        var edge=Math.min(ex,ey);if(edge<1)a*=Math.max(0,edge);
         d[i+3]=Math.round(a*255);
       }
       cx.putImageData(fr,0,0);
