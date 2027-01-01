@@ -837,7 +837,32 @@ document.querySelectorAll('[data-staff-login]').forEach(a=>a.addEventListener('c
     pending=target;
     try{img.currentTime=0;img.play();}catch(e){}
     inputs.forEach(function(i){i.value='';});wrong.textContent='';
-    var bub=document.getElementById('guardBubble');bub.textContent=(typeof lang!=='undefined'&&lang==='hi')?'✋ रुको! मैं गार्ड हूँ। कृपया पासवर्ड डालो।':'✋ Stop! I am the guard. Please enter the password.';
+    var bub=document.getElementById('guardBubble');
+    var lines=[
+      ['✋ Halt! No password, no entry. Guard\u2019s orders!','✋ रुको! पासवर्ड नहीं, तो entry नहीं। गार्ड का हुक्म है!'],
+      ['🕶️ Stop right there! Even I don\u2019t enter without the password.','🕶️ वहीं रुको! मैं खुद भी बिना पासवर्ड अंदर नहीं जाता।'],
+      ['👀 I see you... Now show me the password.','👀 मैं तुम्हें देख रहा हूँ... अब पासवर्ड दिखाओ।'],
+      ['🚧 Nice try! But this gate opens only with the password.','🚧 अच्छी कोशिश! लेकिन ये दरवाज़ा सिर्फ़ पासवर्ड से खुलता है।'],
+      ['😤 Hmph! Password first, questions later.','😤 हम्म! पहले पासवर्ड, सवाल बाद में।'],
+      ['🔐 This is a top-secret zone. Password, please!','🔐 ये top-secret जगह है। पासवर्ड, प्लीज़!'],
+      ['🫡 Reporting for duty! Entry pass = password.','🫡 ड्यूटी पर हाज़िर! Entry pass मतलब पासवर्ड।'],
+      ['😏 You again? Fine... password first.','😏 तुम फिर आ गए? ठीक है... पहले पासवर्ड।'],
+      ['🛑 Freeze! Hands up... and type the password.','🛑 रुक जाओ! हाथ ऊपर... और पासवर्ड डालो।'],
+      ['🤨 Going somewhere? Not without the password, friend.','🤨 कहीं जा रहे हो? बिना पासवर्ड नहीं, दोस्त।'],
+      ['😏 Want to meet my friends? Password first, hero.','😏 मेरे दोस्तों से मिलना है? पहले पासवर्ड, हीरो।'],
+      ['👀 My friends are inside... but are YOU on the list? Password?','👀 मेरे दोस्त अंदर हैं... लेकिन क्या तुम list में हो? पासवर्ड?'],
+      ['🤨 Meet my friends? Sure. Right after the password.','🤨 मेरे दोस्तों से मिलना है? ज़रूर। पासवर्ड के ठीक बाद।'],
+      ['🫡 My friends are VIPs. Password is your entry pass.','🫡 मेरे दोस्त VIP हैं। पासवर्ड ही तुम्हारा entry pass है।'],
+      ['😤 No password? Then no meeting my friends. Simple.','😤 पासवर्ड नहीं? तो मेरे दोस्तों से मुलाक़ात भी नहीं। Simple।'],
+      ['🕶️ You came to see my friends... I came to see your password.','🕶️ तुम मेरे दोस्तों को देखने आए... मैं तुम्हारा पासवर्ड देखने आया हूँ।'],
+      ['🚧 My friends are waiting. The password is waiting too.','🚧 मेरे दोस्त इंतज़ार कर रहे हैं। पासवर्ड भी इंतज़ार कर रहा है।'],
+      ['😏 Nice smile. Now the password, please.','😏 अच्छी smile है। अब पासवर्ड, प्लीज़।'],
+      ['🔐 Want in? My friends trust me, I trust the password.','🔐 अंदर आना है? मेरे दोस्त मुझ पर भरोसा करते हैं, मैं पासवर्ड पर।'],
+      ['🤫 Shh... my friends are inside. Password, and I\u2019ll let you in.','🤫 श्श... मेरे दोस्त अंदर हैं। पासवर्ड दो, मैं अंदर जाने दूँगा।']
+    ];
+    var pick;do{pick=Math.floor(Math.random()*lines.length);}while(lines.length>1&&pick===window.__guardLine);
+    window.__guardLine=pick;
+    bub.textContent=lines[pick][(typeof lang!=='undefined'&&lang==='hi')?1:0];
     bub.style.animation='none';void bub.offsetWidth;bub.style.animation='';
     lock.classList.add('open');startGuard();setTimeout(function(){inputs[0].focus();},80);
   }
