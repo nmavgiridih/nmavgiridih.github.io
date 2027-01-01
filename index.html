@@ -232,9 +232,9 @@ footer a{color:#eaf6f6;text-decoration:none}
 .guardstage{position:relative;display:inline-block}
 .guardbox video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
 .guardbox canvas{height:min(46vh,380px);display:block;filter:drop-shadow(0 18px 16px rgba(0,0,0,.22))}
-@media(max-width:560px){.guardbubble{left:48%;max-width:190px;font-size:15px}}
+@media(max-width:560px){.guardbubble{left:60%;max-width:175px;font-size:15px}}
 @keyframes guardBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
-.guardbubble{position:absolute;top:2%;left:56%;width:max-content;max-width:230px;background:#fff;border:2px solid #8a6d3b;border-radius:18px;padding:10px 16px;font-size:16.5px;font-weight:bold;text-align:left;animation:guardPop .55s ease 1.6s both;transform-origin:bottom left;z-index:2}
+.guardbubble{position:absolute;top:-3%;left:64%;width:max-content;max-width:230px;background:#fff;border:2px solid #8a6d3b;border-radius:18px;padding:10px 16px;font-size:16.5px;font-weight:bold;text-align:left;animation:guardPop .55s ease 1.6s both;transform-origin:bottom left;z-index:2}
 .guardbubble:after{content:"";position:absolute;left:14px;bottom:-9px;width:16px;height:16px;background:#fff;border-right:2px solid #8a6d3b;border-bottom:2px solid #8a6d3b;transform:rotate(45deg)}
 @keyframes guardPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
 
@@ -788,7 +788,7 @@ document.querySelectorAll('[data-staff-login]').forEach(a=>a.addEventListener('c
   <div class="guardbox" id="guardBox">
     <div class="guardstage">
       <video id="guardImg" muted playsinline preload="auto"><source src="assets/guard-boy.mp4" type="video/mp4"></video>
-      <canvas id="guardCanvas" width="360" height="640" aria-label="Guard"></canvas>
+      <canvas id="guardCanvas" width="540" height="960" aria-label="Guard"></canvas>
       <span class="guardbubble" id="guardBubble">✋ Stop! I am the guard. Please enter the password.</span>
     </div>
     <div style="height:14px"></div>
@@ -816,13 +816,15 @@ document.querySelectorAll('[data-staff-login]').forEach(a=>a.addEventListener('c
     rafId=null;
     if(!lock.classList.contains('open'))return;
     if(img.readyState>=2){
+      cx.filter='contrast(1.07) saturate(1.14) brightness(1.01)';
       cx.drawImage(img,0,0,cv.width,cv.height);
+      cx.filter='none';
       var fr=cx.getImageData(0,0,cv.width,cv.height),d=fr.data;
       for(var i=0;i<d.length;i+=4){
         var r=d[i],g=d[i+1],b=d[i+2];
         var mx=r>g?(r>b?r:b):(g>b?g:b),mn=r<g?(r<b?r:b):(g<b?g:b),sat=mx-mn;
-        if(mx<150){d[i+3]=255;continue;}
-        var score=(mx-150)/80-Math.max(0,(r-b)-45)/60-Math.max(0,sat-55)/50;
+        if(mx<165){d[i+3]=255;continue;}
+        var score=(mx-165)/70-Math.max(0,(r-b)-38)/45-Math.max(0,sat-48)/40;
         var a=1-score;if(a<0)a=0;if(a>1)a=1;
         d[i+3]=Math.round(a*255);
       }
