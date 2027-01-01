@@ -897,6 +897,11 @@ document.querySelectorAll('[data-staff-login]').forEach(a=>a.addEventListener('c
     if(lock.classList.contains('open')&&img.currentTime>=9.8){try{img.currentTime=2.5;img.play();}catch(e){}}
   });
   img.addEventListener('ended',function(){try{img.currentTime=2.5;img.play();}catch(e){}});
+  setInterval(function(){
+    if(!lock.classList.contains('open'))return;
+    if(img.currentTime>=9.8||img.ended){try{img.currentTime=2.5;img.play();}catch(e){}}
+    else if(img.paused&&img.readyState>=2){try{img.play();}catch(e){}}
+  },500);
   document.getElementById('guardOpen').onclick=tryOpen;
   document.getElementById('guardBack').onclick=function(){hide();siteBack();};
   var origRoute=route;
